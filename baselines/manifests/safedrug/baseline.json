@@ -1,0 +1,16 @@
+{
+  "id": "safedrug",
+  "display_name": "SafeDrug",
+  "paper": {"title": "SafeDrug: Dual Molecular Graph Encoders for Recommending Effective and Safe Drug Combinations", "venue": "IJCAI", "year": 2021, "citation_key": "yang2021safedrug"},
+  "upstream": {"repository": "vendored release under src/baselines/SafeDrug-mian", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "SafeDrug-mian/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "multilabel", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "patient encoder plus dual molecular graph encoders", "patient_encoder": "longitudinal diagnosis/procedure encoder", "history_mechanism": "visit sequence", "drug_knowledge": "global and local molecular graphs", "safety_mechanism": "adaptive DDI loss", "objective": "BCE plus multilabel margin with DDI penalty", "training_stages": ["supervised training"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "data/<dataset>/common", "split_manifest": "generated per run", "train_only_statistics": ["checkpoint selection"]},
+  "entrypoints": {"upstream_train": "SafeDrug-mian/src/run.py", "unified_train": "python run_baseline.py train --model safedrug", "unified_evaluate": "dense NPZ post-hoc evaluator"},
+  "configuration": {"original_defaults": {"dim": 64, "lr": 0.0002, "target_ddi": 0.06, "kp": 0.05}, "search_space": {"lr": [0.0001, 0.0002, 0.0005], "target_ddi": [0.05, 0.06, 0.08], "kp": [0.03, 0.05, 0.08]}, "final": {"epochs": 50, "seed": 42}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "fixed-threshold", "parameters": {"threshold": 0.5}},
+  "artifacts": ["checkpoint", "train log", "dense test score NPZ"],
+  "deviations_from_upstream": ["portable datahub and structured run directory", "seed is supplied by unified runner"],
+  "equivalence_status": "wrapper-smoke-checked"
+}

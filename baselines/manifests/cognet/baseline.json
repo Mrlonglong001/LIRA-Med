@@ -1,0 +1,16 @@
+{
+  "id": "cognet",
+  "display_name": "COGNet",
+  "paper": {"title": "Conditional Generation Net for Medication Recommendation", "venue": "WWW", "year": 2022, "citation_key": "wu2022cognet"},
+  "upstream": {"repository": "vendored release under src/baselines/COGNet-master", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "COGNet-master/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "autoregressive", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "conditional sequence generation with copy mechanism", "patient_encoder": "diagnosis/procedure Transformer", "history_mechanism": "visit-level copy memory", "drug_knowledge": "EHR and DDI graphs", "safety_mechanism": "DDI-aware graph representation", "objective": "autoregressive cross-entropy", "training_stages": ["supervised sequence training"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "data/<dataset>/common", "split_manifest": "generated per run", "train_only_statistics": ["EHR medication co-occurrence graph", "medication frequency ordering", "checkpoint selection"]},
+  "entrypoints": {"upstream_train": "COGNet-master/src/run.py", "unified_train": "python run_baseline.py train --model cognet", "unified_evaluate": "native autoregressive beam-search evaluator"},
+  "configuration": {"original_defaults": {"emb_dim": 64, "lr": 0.0001, "batch_size": 16, "max_len": 45, "beam_size": 4}, "search_space": {"lr": [0.00005, 0.0001, 0.0002], "emb_dim": [64, 128], "batch_size": [8, 16, 32]}, "final": {}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "autoregressive-beam-search", "parameters": {"beam_size": 4, "max_len": 45}},
+  "artifacts": ["best validation checkpoint", "history", "generated medication sequences", "native prediction and autoregressive ranking-score NPZ"],
+  "deviations_from_upstream": ["EHR graph and medication frequency ordering fitted on training patients only", "seed and epochs exposed through CLI", "best validation checkpoint persisted", "native beam outputs and beam-step ranking scores exported without changing autoregressive decoding", "portable datahub"],
+  "equivalence_status": "leakage-fix-requires-full-run-check"
+}

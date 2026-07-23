@@ -1,0 +1,16 @@
+{
+  "id": "carmen",
+  "display_name": "Carmen",
+  "paper": {"title": "Carmen medication recommendation model", "venue": "paper release", "year": null, "citation_key": "carmen"},
+  "upstream": {"repository": "vendored release under src/baselines/Carmen-main", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "Carmen-main/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "multilabel", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "context-aware molecular and EHR graph network", "patient_encoder": "diagnosis/procedure history encoder", "history_mechanism": "longitudinal visit tensors", "drug_knowledge": "context-aware molecular GNN plus train-only EHR graph and DDI message dispelling", "safety_mechanism": "non-transitive DDI message-dispelling encoder", "objective": "BCE and multilabel-margin objectives", "training_stages": ["supervised training"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "data/<dataset>/common", "split_manifest": "generated per run", "train_only_statistics": ["EHR adjacency", "medication-diagnosis/procedure maps", "checkpoint selection"]},
+  "entrypoints": {"upstream_train": "Carmen-main/src/run.py", "unified_train": "python run_baseline.py train --model carmen", "unified_evaluate": "native fixed-threshold evaluator"},
+  "configuration": {"original_defaults": {"dim": 64, "lr": 0.0005, "weight_decay": 0.00001, "num_layer": 5, "gnn_type": "gat", "ddi_encoding": true, "p_or_m": "minus"}, "search_space": {"lr": [0.0003, 0.0005, 0.001], "dropout": [0.0, 0.2, 0.4], "weight_decay": [0.0, 0.00001, 0.0001]}, "final": {}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "fixed-threshold", "parameters": {"threshold": 0.5}},
+  "artifacts": ["epoch checkpoints", "best checkpoint", "history"],
+  "deviations_from_upstream": ["portable common data view", "isolated run directory", "seed supplied by unified runner", "paper DDI message-dispelling path restored from the preserved upstream snapshot", "native predictions and dense scores exported for shared post-hoc evaluation"],
+  "equivalence_status": "restored-paper-path-requires-full-run-check"
+}

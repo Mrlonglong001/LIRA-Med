@@ -1,0 +1,91 @@
+{
+  "dataset": "MIMIC-III",
+  "data_root": "D:\\Pycharm_project\\LIRA-Med\\data",
+  "views": {
+    "common": {
+      "path": "D:\\Pycharm_project\\LIRA-Med\\data\\MIMIC-III\\common",
+      "exists": true,
+      "missing_required": [],
+      "core_sha256": {
+        "records_final.pkl": "a5217849047a79e3f3f2beb27a6c936b38861467bdcbc392fa1641fe9e69ffa0",
+        "voc_final.pkl": "a663bd91bde95c2a83bb1011696268c09951d0a9eb95b924b6b34b56da32b16a",
+        "ddi_A_final.pkl": "d93952da7c7718a44e25d11a3d6797cb78fe7d6c97580d44ad61942c47769138",
+        "atc3toSMILES.pkl": "fb63e832ebf88a22f9a5984b967a68b65726113ed951f4da3a02ad190df91cdd"
+      }
+    },
+    "molerec": {
+      "path": "D:\\Pycharm_project\\LIRA-Med\\data\\MIMIC-III\\molerec",
+      "exists": true,
+      "missing_required": [],
+      "core_sha256": {
+        "records_final.pkl": "a5217849047a79e3f3f2beb27a6c936b38861467bdcbc392fa1641fe9e69ffa0",
+        "voc_final.pkl": "a663bd91bde95c2a83bb1011696268c09951d0a9eb95b924b6b34b56da32b16a",
+        "ddi_A_final.pkl": "d93952da7c7718a44e25d11a3d6797cb78fe7d6c97580d44ad61942c47769138",
+        "atc3toSMILES.pkl": "fb63e832ebf88a22f9a5984b967a68b65726113ed951f4da3a02ad190df91cdd"
+      }
+    },
+    "medalign": {
+      "path": "D:\\Pycharm_project\\LIRA-Med\\data\\MIMIC-III\\medalign",
+      "exists": true,
+      "missing_required": [],
+      "core_sha256": {
+        "records_final.pkl": "a5217849047a79e3f3f2beb27a6c936b38861467bdcbc392fa1641fe9e69ffa0",
+        "voc_final.pkl": "a663bd91bde95c2a83bb1011696268c09951d0a9eb95b924b6b34b56da32b16a",
+        "ddi_A_final.pkl": "d93952da7c7718a44e25d11a3d6797cb78fe7d6c97580d44ad61942c47769138",
+        "atc3toSMILES.pkl": "fb63e832ebf88a22f9a5984b967a68b65726113ed951f4da3a02ad190df91cdd"
+      }
+    }
+  },
+  "core_alignment_with_common": {
+    "medalign": {
+      "records_final.pkl": true,
+      "voc_final.pkl": true,
+      "ddi_A_final.pkl": true,
+      "atc3toSMILES.pkl": true
+    },
+    "molerec": {
+      "records_final.pkl": true,
+      "voc_final.pkl": true,
+      "ddi_A_final.pkl": true,
+      "atc3toSMILES.pkl": true
+    }
+  },
+  "split_manifest": {
+    "policy": "ordered_patient_2_1_1",
+    "description": "train=first 2/3, test=first half of remainder, validation=last half",
+    "patient_count": 6350,
+    "records_sha256": "a5217849047a79e3f3f2beb27a6c936b38861467bdcbc392fa1641fe9e69ffa0",
+    "splits": {
+      "train": {
+        "start": 0,
+        "end": 4233,
+        "patients": 4233,
+        "visits": 10489,
+        "avg_ground_truth_medications": 18.933454094765946
+      },
+      "test": {
+        "start": 4233,
+        "end": 5291,
+        "patients": 1058,
+        "visits": 2264,
+        "avg_ground_truth_medications": 19.774734982332156
+      },
+      "validation": {
+        "start": 5291,
+        "end": 6350,
+        "patients": 1059,
+        "visits": 2279,
+        "avg_ground_truth_medications": 19.66871434839842
+      }
+    }
+  },
+  "ehr_graph_audit": {
+    "runtime_policy": "rebuild_from_training_patients",
+    "train_edges": 6747,
+    "full_edges": 7051,
+    "stored_edges": 7051,
+    "stored_matches_train": false,
+    "stored_matches_full": true,
+    "held_out_only_edges_excluded": 304
+  }
+}

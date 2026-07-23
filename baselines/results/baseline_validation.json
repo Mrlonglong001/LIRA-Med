@@ -1,0 +1,41 @@
+{
+  "root": "D:\\Pycharm_project\\LIRA-Med\\src\\baselines",
+  "manifests": [
+    {
+      "path": "manifests/carmen/baseline.json",
+      "id": "carmen"
+    },
+    {
+      "path": "manifests/cognet/baseline.json",
+      "id": "cognet"
+    },
+    {
+      "path": "manifests/medalign/baseline.json",
+      "id": "medalign"
+    },
+    {
+      "path": "manifests/molerec/baseline.json",
+      "id": "molerec"
+    },
+    {
+      "path": "manifests/raremed/baseline.json",
+      "id": "raremed"
+    },
+    {
+      "path": "manifests/safedrug/baseline.json",
+      "id": "safedrug"
+    },
+    {
+      "path": "manifests/vita/baseline.json",
+      "id": "vita"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Recommended path missing: src/common",
+    "Recommended path missing: src/baselines",
+    "Recommended path missing: configs",
+    "Recommended path missing: scripts"
+  ],
+  "duplicate_source_groups": []
+}

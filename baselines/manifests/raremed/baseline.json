@@ -1,0 +1,16 @@
+{
+  "id": "raremed",
+  "display_name": "RAREMed",
+  "paper": {"title": "RAREMed: A Refined Medication Recommendation Framework for Rare and Common Diseases", "venue": "paper release", "year": null, "citation_key": "raremed"},
+  "upstream": {"repository": "vendored release under src/baselines/RAREMed-main", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "RAREMed-main/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "multilabel", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "Transformer with adapters", "patient_encoder": "diagnosis/procedure Transformer", "history_mechanism": "patient and visit representations", "drug_knowledge": "learned medication output space", "safety_mechanism": "weighted DDI loss", "objective": "NSP and mask pretraining followed by BCE, margin, and DDI fine-tuning", "training_stages": ["NSP pretraining", "mask pretraining", "supervised fine-tuning"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "data/<dataset>/common", "split_manifest": "generated per run", "train_only_statistics": ["NSP negative sampling pool", "checkpoint selection"]},
+  "entrypoints": {"upstream_train": "RAREMed-main/src/run.py", "unified_train": "python run_baseline.py train --model raremed", "unified_evaluate": "RAREMed-main/src/evaluate.py"},
+  "configuration": {"original_defaults": {"embed_dim": 512, "encoder_layers": 3, "nhead": 4, "adapter_dim": 128, "lr": 0.00001, "dropout": 0.3, "weight_decay": 0.1, "weight_multi": 0.03, "weight_ddi": 0.7}, "search_space": {"lr": [0.000005, 0.00001, 0.00002], "weight_multi": [0.01, 0.03, 0.05], "weight_ddi": [0.3, 0.7]}, "final": {"pretrain_nsp_epochs": 30, "pretrain_mask_epochs": 30, "finetune_epochs": 50, "seed": 42}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "fixed-threshold", "parameters": {"threshold": 0.5}},
+  "artifacts": ["pretrained checkpoint", "fine-tuned checkpoint", "TensorBoard log", "test metrics"],
+  "deviations_from_upstream": ["NSP negative candidates restricted to training visits", "portable datahub and run directory", "explicit multi-stage epoch configuration", "fine-tuning follows the official release additive DDI weighting implementation; the paper equation uses a normalized convex weighting"],
+  "equivalence_status": "leakage-fix-requires-full-run-check"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "molerec",
+  "display_name": "MoleRec",
+  "paper": {"title": "MoleRec: Combinatorial Drug Recommendation with Substructure-Aware Molecular Representation Learning", "venue": "WWW", "year": 2023, "citation_key": "yang2023molerec"},
+  "upstream": {"repository": "vendored release under src/baselines/MoleRec-master", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "MoleRec-master/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "multilabel", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "substructure-aware molecular recommendation", "patient_encoder": "longitudinal clinical encoder", "history_mechanism": "visit sequence", "drug_knowledge": "molecular graph and learned substructures", "safety_mechanism": "DDI-aware annealing", "objective": "prediction loss plus molecular and DDI objectives", "training_stages": ["supervised training"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "core=data/<dataset>/common; extras=data/<dataset>/molerec", "split_manifest": "generated per run", "train_only_statistics": ["checkpoint selection"]},
+  "entrypoints": {"upstream_train": "MoleRec-master/src/run.py", "unified_train": "python run_baseline.py train --model molerec", "unified_evaluate": "MoleRec test mode plus dense NPZ post-hoc evaluator"},
+  "configuration": {"original_defaults": {"dim": 64, "lr": 0.0005, "dropout": 0.7, "target_ddi": 0.06, "coef": 2.5}, "search_space": {"lr": [0.0003, 0.0005, 0.001], "dropout": [0.5, 0.7, 0.8], "coef": [1.0, 2.5, 5.0]}, "final": {}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "fixed-threshold", "parameters": {"threshold": 0.5}},
+  "artifacts": ["epoch checkpoints", "history", "dense test score NPZ after test mode"],
+  "deviations_from_upstream": ["portable molerec data view", "ordered shared patient split", "seed is supplied by unified runner"],
+  "equivalence_status": "wrapper-smoke-checked"
+}

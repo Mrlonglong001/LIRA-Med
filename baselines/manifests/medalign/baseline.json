@@ -1,0 +1,16 @@
+{
+  "id": "medalign",
+  "display_name": "MedAlign",
+  "paper": {"title": "MedAlign medication recommendation model", "venue": "paper release", "year": null, "citation_key": "medalign"},
+  "upstream": {"repository": "vendored release under src/baselines/MedAlign-main", "commit": "not-recorded", "license": "verify-upstream", "source_layout": "MedAlign-main/src"},
+  "task": {"type": "medication-recommendation", "prediction_mode": "multilabel", "medication_level": "ATC-3"},
+  "features": {"architecture_family": "multimodal drug alignment network", "patient_encoder": "longitudinal clinical encoder", "history_mechanism": "visit sequence", "drug_knowledge": "SMILES, substructures, and drug text embeddings", "safety_mechanism": "adaptive DDI loss", "objective": "prediction and modality-alignment objectives", "training_stages": ["supervised multimodal training"]},
+  "data": {"datasets": ["MIMIC-III", "MIMIC-IV"], "canonical_schema": "core=data/<dataset>/common; extras=data/<dataset>/medalign", "split_manifest": "generated per run", "train_only_statistics": ["checkpoint selection"]},
+  "entrypoints": {"upstream_train": "MedAlign-main/src/run.py", "unified_train": "python run_baseline.py train --model medalign", "unified_evaluate": "best validation checkpoint evaluated once on ordered test split"},
+  "configuration": {"original_defaults": {"dim": 64, "lr": 0.0005, "batch_size": 32, "weight_decay": 0, "target_ddi": 0.06, "kp": 0.08, "history": 3}, "search_space": {"lr": [0.0003, 0.0005, 0.001], "target_ddi": [0.05, 0.06, 0.08], "kp": [0.05, 0.08, 0.1]}, "final": {}},
+  "selection": {"split": "validation", "metric": "jaccard", "tie_break": []},
+  "decoding": {"policy": "fixed-threshold", "parameters": {"threshold": 0.5}},
+  "artifacts": ["epoch checkpoints", "best checkpoint", "history", "test metrics"],
+  "deviations_from_upstream": ["seed function now honors requested seed", "validation and test split names corrected", "best validation checkpoint receives one final test evaluation", "dense sigmoid test scores exported for shared post-hoc evaluation", "portable datahub and output root"],
+  "equivalence_status": "experiment-protocol-fix-requires-full-run-check"
+}
